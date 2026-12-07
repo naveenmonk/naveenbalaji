@@ -39,8 +39,9 @@ h3{margin:0}
 .pod{display:grid;gap:10px;padding:10px;background:#000;border-radius:10px}
 .pod i{width:clamp(30px,6vw,64px);aspect-ratio:1;border-radius:50%;background:#2a0b07;transition:background .08s,box-shadow .08s}
 .pod.on i:nth-child(n+3){background:var(--hot);box-shadow:0 0 30px 6px rgba(255,58,29,.7)}
+.pod.grn i:nth-child(n+3){background:#1ee86f;box-shadow:0 0 34px 8px rgba(30,232,111,.75)}
 .lt{position:absolute;bottom:14vh;font:700 14px "JetBrains Mono",monospace;color:var(--mute);text-align:center;width:100%}
-#lights.go .lt{color:var(--ink)}
+#lights.go .lt{color:#1ee86f}
 #skip{position:absolute;top:18px;right:18px;background:none;border:1px solid var(--line);color:var(--mute);font:13px "JetBrains Mono",monospace;padding:10px 14px;border-radius:999px;cursor:pointer}
 
 /* ---------- cursor + progress ---------- */
@@ -641,7 +642,7 @@ const L=document.getElementById('lights'),pods=L.querySelectorAll('.pod');let en
 const end=()=>{if(ended)return;ended=true;L.classList.add('done');heroIn()};
 document.getElementById('skip').onclick=end;
 let seen=false;try{seen=sessionStorage.getItem('nb_lights')==='1';sessionStorage.setItem('nb_lights','1')}catch(_){}
-if(RM||seen){L.style.display='none';ended=true;heroIn()}else{pods.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),400+i*600));setTimeout(()=>{pods.forEach(p=>p.classList.remove('on'));L.classList.add('go');L.querySelector('.lt').textContent='LIGHTS OUT AND AWAY WE GO';setTimeout(end,550)},400+5*600+700+Math.random()*600)}
+if(RM||seen){L.style.display='none';ended=true;heroIn()}else{pods.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),400+i*600));setTimeout(()=>{pods.forEach(p=>{p.classList.remove('on');p.classList.add('grn')});L.classList.add('go');L.querySelector('.lt').textContent='GREEN LIGHT · AND AWAY WE GO';setTimeout(end,1100)},400+5*600+700+Math.random()*600)}
 
 /* gsap scroll work */
 if(!(window.gsap&&window.ScrollTrigger)||RM)document.documentElement.classList.add('nogsap');
