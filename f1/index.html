@@ -171,7 +171,7 @@ nav.top ul a:hover{color:var(--hot)}
 .classified div{display:grid;grid-template-columns:70px minmax(0,1.2fr) minmax(0,2fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .classified b{font-size:18px}.classified span{color:var(--mute)}
 .classified .pos{font:700 14px "JetBrains Mono",monospace;color:var(--hot)}
-@media(max-width:760px){.podium{grid-template-columns:1fr}.order1,.order2,.order3{order:0}.step.p1,.step.p2,.step.p3{min-height:0}.classified div{grid-template-columns:44px minmax(0,1fr);gap:4px 12px}.classified span:not(.pos){grid-column:2}}
+@media(max-width:760px){.podium{grid-template-columns:1fr}.order1{order:1}.order2{order:2}.order3{order:3}.step.p1,.step.p2,.step.p3{min-height:0}.classified div{grid-template-columns:44px minmax(0,1fr);gap:4px 12px}.classified span:not(.pos){grid-column:2}}
 
 /* ---------- pit wall ---------- */
 .sectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
@@ -347,7 +347,7 @@ html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{con
     <li><a href="#pitwall">Pit wall</a></li>
     <li><a href="#radio">Radio</a></li>
   </ul>
-  <span style="display:flex;align-items:center"><span class="lap" id="lap">LAP 01/11</span><button id="snd" type="button" aria-pressed="false">SOUND OFF</button></span>
+  <span class="lap" id="lap">LAP 01/11</span>
 </nav>
 
 <header class="hero" id="top">
@@ -521,7 +521,7 @@ html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{con
   </div>
 </section>
 <div class="flag"></div>
-<footer><span>© 2026 Naveen Balaji · Chennai, India</span><span>Independent portfolio. F1-inspired design, not affiliated with Formula 1.</span></footer>
+<footer><span>© 2026 Naveen Balaji · Chennai, India</span><span>Independent portfolio. F1-inspired design, not affiliated with Formula 1. Engine sound: Ears68 on Freesound (CC0).</span></footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Work viewer"><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><figure style="margin:0" id="lbf"><img alt=""><p></p></figure><button class="nx" type="button" aria-label="Next">→</button></div>
 
@@ -645,40 +645,20 @@ draw();
 /* hero intro */
 const heroIn=()=>{if(window.gsap&&!RM){gsap.from('.hero h1 .row span',{yPercent:110,duration:1.1,ease:'expo.out',stagger:.12});gsap.from('.livery .panel',{xPercent:120,skewX:-30,duration:1.1,ease:'expo.out'});gsap.from('#heroimg',{xPercent:60,opacity:0,duration:1.2,delay:.15,ease:'expo.out'});gsap.from('.livery .num,.livery .tag,.hero .meta',{opacity:0,y:30,duration:.9,delay:.4,stagger:.1})}};
 
-/* sound (Web Audio, generated, no files) */
-const SND={ctx:null,on:false};
-try{SND.on=localStorage.getItem('nb_snd')==='1'}catch(_){}
-const sndBtn=document.getElementById('snd');
-const sndUI=()=>{sndBtn.textContent=SND.on?'SOUND ON':'SOUND OFF';sndBtn.setAttribute('aria-pressed',SND.on)};
-const actx=()=>{if(!SND.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SND.ctx=new C()}if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx};
-const setSnd=v=>{SND.on=v;try{localStorage.setItem('nb_snd',v?'1':'0')}catch(_){}sndUI();if(v)actx()};
-sndBtn.onclick=()=>{setSnd(!SND.on);if(SND.on)tick(1400)};sndUI();
-function beep(f=760,d=.2,v=.18){const c=SND.on&&actx();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)}
-function tick(f=2200){const c=SND.on&&actx();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.5,t+.05);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.08)}
-function noiseBuf(c,sec){const b=c.createBuffer(1,c.sampleRate*sec,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
-function driveBy(){const c=SND.on&&actx();if(!c)return;const t=c.currentTime,D=2.4;
- const out=c.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.5,t+.25);out.gain.setValueAtTime(.5,t+.9);out.gain.exponentialRampToValueAtTime(.001,t+D);
- const pan=c.createStereoPanner?c.createStereoPanner():null;if(pan){pan.pan.setValueAtTime(-.9,t);pan.pan.linearRampToValueAtTime(.9,t+1.6);out.connect(pan).connect(c.destination)}else out.connect(c.destination);
- const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.linearRampToValueAtTime(4200,t+.8);lp.frequency.exponentialRampToValueAtTime(700,t+D);lp.Q.value=4;lp.connect(out);
- const ws=c.createWaveShaper(),cv=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cv[i]=Math.tanh(3*x)}ws.curve=cv;ws.connect(lp);
- // engine: rising revs with two upshifts, then doppler drop
- [[1,.55],[2,.25],[0.5,.35]].forEach(([m,v])=>{const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';const f=o.frequency;
-  f.setValueAtTime(110*m,t);f.exponentialRampToValueAtTime(320*m,t+.42);f.setValueAtTime(230*m,t+.44);f.exponentialRampToValueAtTime(390*m,t+.82);f.setValueAtTime(290*m,t+.84);f.exponentialRampToValueAtTime(460*m,t+1.12);f.exponentialRampToValueAtTime(190*m,t+D);
-  g.gain.value=v;o.connect(g).connect(ws);o.start(t);o.stop(t+D)});
- // tyre/air whoosh
- const n=c.createBufferSource();n.buffer=noiseBuf(c,D);const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(600,t);bp.frequency.exponentialRampToValueAtTime(2600,t+1.1);bp.frequency.exponentialRampToValueAtTime(500,t+D);bp.Q.value=.8;const ng=c.createGain();ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.35,t+1.05);ng.gain.exponentialRampToValueAtTime(.001,t+D);n.connect(bp).connect(ng).connect(pan||c.destination);n.start(t);n.stop(t+D)}
+/* sound: real F1 field recording (Red Bull RB8 V8 idle + race start), CC0 by Ears68 on Freesound #181187 */
+const ENG=new Audio('https://cdn.freesound.org/previews/181/181187_2214631-hq.mp3');ENG.preload='auto';
+const fadeOut=(a,ms)=>{const v0=a.volume,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=v0*(1-k);if(k<1)requestAnimationFrame(st);else a.pause()};requestAnimationFrame(st)};
 /* lights out */
 const L=document.getElementById('lights'),pods=L.querySelectorAll('.pod');let ended=false,started=false,autoT;
 const end=()=>{if(ended)return;ended=true;clearTimeout(autoT);L.classList.add('done');heroIn()};
 document.getElementById('skip').onclick=end;
-const runLights=()=>{if(started)return;started=true;clearTimeout(autoT);L.classList.add('run');L.querySelector('.lt').textContent='FORMATION LAP COMPLETE';
- pods.forEach((p,i)=>setTimeout(()=>{p.classList.add('on');beep(700,.22)},400+i*600));
- setTimeout(()=>{pods.forEach(p=>{p.classList.remove('on');p.classList.add('grn')});L.classList.add('go');L.querySelector('.lt').textContent='GREEN LIGHT · AND AWAY WE GO';beep(1320,.35,.14);driveBy();setTimeout(end,1500)},400+5*600+700+Math.random()*600)};
-document.getElementById('ignite').onclick=()=>{setSnd(true);runLights()};
+const runLights=withSound=>{if(started)return;started=true;clearTimeout(autoT);L.classList.add('run');L.querySelector('.lt').textContent='FORMATION LAP COMPLETE';
+ const go=()=>{pods.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),400+i*600));
+  setTimeout(()=>{pods.forEach(p=>{p.classList.remove('on');p.classList.add('grn')});L.classList.add('go');L.querySelector('.lt').textContent='GREEN LIGHT · AND AWAY WE GO';setTimeout(()=>{end();if(withSound)setTimeout(()=>fadeOut(ENG,2600),2200)},1500)},4400)};
+ if(withSound){let fired=false;const f=()=>{if(!fired){fired=true;go()}};ENG.currentTime=1.5;ENG.volume=1;ENG.addEventListener('playing',f,{once:true});ENG.play().catch(f);setTimeout(f,1500)}else go()};
+document.getElementById('ignite').onclick=()=>runLights(true);
 let seen=false;try{seen=sessionStorage.getItem('nb_lights')==='1';sessionStorage.setItem('nb_lights','1')}catch(_){}
-if(RM||seen){L.style.display='none';ended=true;heroIn()}else{L.querySelector('.lt').textContent='ENGINES READY';autoT=setTimeout(runLights,5000)}
-/* little ui ticks when sound is on */
-document.addEventListener('pointerenter',e=>{const t=e.target;if(t.matches&&t.matches('.rc,.more,.ts a,.vid,.btn,nav.top ul a'))tick()},true);
+if(RM||seen){L.style.display='none';ended=true;heroIn()}else{L.querySelector('.lt').textContent='ENGINES READY';autoT=setTimeout(()=>runLights(false),6000)}
 
 /* gsap scroll work */
 if(!(window.gsap&&window.ScrollTrigger)||RM)document.documentElement.classList.add('nogsap');
