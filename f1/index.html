@@ -403,6 +403,9 @@ nav.top.open #menuBtn i:nth-child(1){transform:translateY(6px) rotate(45deg)}nav
 @media(max-width:480px){.logo span{display:none}#snd{margin-left:8px;padding-inline:9px}}
 .tw blockquote a{display:inline-block;padding:12px 0}
 #snd,.navdl{min-height:36px;display:inline-flex;align-items:center}
+nav.top ul a.on{color:var(--hot)}
+@media(min-width:861px){nav.top ul a{font-size:13px!important;padding:10px 12px!important}}
+@media(max-width:860px){nav.top.open ul a::after{content:attr(data-sub);display:block;margin-top:6px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.02em;text-transform:none;color:var(--mute)}nav.top.open ul a{font-size:32px;padding:18px 0}}
 </style>
 </head>
 <body>
@@ -420,16 +423,11 @@ nav.top.open #menuBtn i:nth-child(1){transform:translateY(6px) rotate(45deg)}nav
 <nav class="top" aria-label="Main">
   <a class="logo" href="#top"><b>NB</b><span>NAVEEN</span></a>
   <ul id="navlist">
-    <li><a href="#telemetry">Telemetry</a></li>
-    <li><a href="#season">Season</a></li>
-    <li><a href="#school">School</a></li>
-    <li><a href="#garage">Films</a></li>
-    <li><a href="#teams">Teams</a></li>
-    <li><a href="#dsc">DSC 2026</a></li>
-    <li><a href="#telugu">Telugu desk</a></li>
-    <li><a href="#podium">Podium</a></li>
-    <li><a href="#pitwall">Pit wall</a></li>
-    <li><a href="#radio">Radio</a></li>
+    <li><a href="#telemetry" data-sub="Numbers, skills, why me">About</a></li>
+    <li><a href="#season" data-sub="Career and education">Experience</a></li>
+    <li><a href="#garage" data-sub="Films, reels, live tweets, campaigns">Work</a></li>
+    <li><a href="#teams" data-sub="Ten teams, five sports">Teams</a></li>
+    <li><a href="#radio" data-sub="Let's talk">Contact</a></li>
   </ul>
   <span style="display:flex;align-items:center"><a class="navdl" href="assets/Naveen_Balaji_Resume.pdf" download="Naveen_Balaji_Resume.pdf" data-dl>RESUME ↓</a><span class="lap" id="lap">LAP 01/12</span><button id="snd" type="button" aria-pressed="false">SOUND OFF</button><button id="menuBtn" type="button" aria-label="Open sections menu" aria-expanded="false" aria-controls="navlist"><i></i><i></i><i></i></button></span>
 </nav>
@@ -862,6 +860,11 @@ mb.addEventListener('click',()=>set(!nv.classList.contains('open')));
 document.getElementById('navlist').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('open')){set(false);mb.focus()}});
 matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)set(false)});})();
+
+/* nav scroll spy */
+(()=>{const map={telemetry:'telemetry',pitwall:'telemetry',season:'season',school:'season',garage:'garage',dsc:'garage',telugu:'garage',podium:'garage',teams:'teams',pitstop:'radio',radio:'radio'};const links={};document.querySelectorAll('#navlist a').forEach(a=>links[a.getAttribute('href').slice(1)]=a);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){Object.values(links).forEach(a=>a.classList.remove('on'));const l=links[map[e.target.id]];if(l)l.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});})();
 </script>
 </body>
 </html>
