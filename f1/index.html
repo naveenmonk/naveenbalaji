@@ -380,8 +380,8 @@ footer{padding:26px max(5vw,18px);display:flex;flex-wrap:wrap;gap:12px;justify-c
 #race .done h3{margin:0;font-size:clamp(28px,6vw,64px);line-height:1}
 #race .done p{margin:0;font:700 13px "JetBrains Mono",monospace;color:var(--mute)}
 .navdl{white-space:nowrap;margin-right:12px;padding:8px 14px;border-radius:999px;background:var(--hot);color:#0b0b0d!important;font:800 12px "JetBrains Mono",monospace;text-decoration:none;letter-spacing:.04em}
-@media(max-width:1340px){.navdl{display:none}}@media(max-width:1240px) and (min-width:861px){nav.top ul a{padding:10px 6px;font-size:12px}}@media(max-width:1100px) and (min-width:861px){.lap{display:none}nav.top ul{gap:0}}@media(max-width:820px){#pitstop .pgrid{grid-template-columns:1fr;gap:30px}}
-@media(max-width:560px){.dlr{width:100%;justify-content:center;font-size:14px;padding:16px 18px}.pbox .car{width:170px}.pbox .lane{height:84px}.navdl{display:none}#race .strip{height:110px}}
+@media(max-width:1340px){.lap{display:none}}@media(max-width:1240px) and (min-width:861px){nav.top ul a{padding:10px 6px;font-size:12px}}@media(max-width:1100px) and (min-width:861px){.lap{display:none}nav.top ul{gap:0}}@media(max-width:820px){#pitstop .pgrid{grid-template-columns:1fr;gap:30px}}
+@media(max-width:560px){.dlr{width:100%;justify-content:center;font-size:14px;padding:16px 18px}.pbox .car{width:170px}.pbox .lane{height:84px}#race .strip{height:110px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marq .track,.live i{animation:none}#lights{display:none}}
 html.nogsap .s-pin{height:auto;padding:40px 0 70px}html.nogsap .s-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}html.nogsap .stint{scroll-snap-align:start}
 html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{contain:paint}
@@ -389,6 +389,20 @@ html{overflow-x:clip}header.hero,section,.band{overflow-x:clip}.more,.livery{con
 @media(max-width:560px){h2{font-size:clamp(30px,9.6vw,40px)}#dsc h2{font-size:8.6vw}.ts a{grid-template-columns:30px minmax(0,1fr) 72px;gap:12px}.ts .th{width:72px}.ts .nm{font-size:18px}.more .go{font-size:10px;overflow-wrap:anywhere;gap:6px}.more .go b{flex:none;width:32px;height:32px}}
 /* nav stays on one row */
 nav.top ul a,#lap,#snd{white-space:nowrap}@media(min-width:860px) and (max-width:1400px){nav.top{gap:10px}nav.top ul{flex-wrap:nowrap;gap:0}nav.top ul a{padding:10px 6px;font-size:12px}}@media(min-width:860px) and (max-width:1180px){.lap{display:none}}@media(min-width:860px) and (max-width:1020px){nav.top{padding-inline:14px}nav.top ul a{padding:10px 4px;font-size:11px}.logo{font-size:16px}}@media(max-width:860px){nav.top ul{display:none}}@media(max-width:380px){nav.top{gap:8px}#snd{padding-inline:10px}}@media(max-width:400px){.lap{display:none}}
+
+/* mobile menu + resume pill everywhere */
+#menuBtn{display:none;width:44px;height:44px;margin-left:8px;border:1px solid rgba(243,241,234,.35);border-radius:50%;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;color:var(--ink)}
+#menuBtn i{display:block;width:16px;height:2px;background:currentColor;transition:transform .25s,opacity .2s}
+nav.top.open #menuBtn i:nth-child(1){transform:translateY(6px) rotate(45deg)}nav.top.open #menuBtn i:nth-child(2){opacity:0}nav.top.open #menuBtn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(min-width:861px) and (max-width:1180px){.navdl{margin-right:6px;padding:7px 10px;font-size:11px}}
+@media(max-width:860px){#menuBtn{display:inline-flex}.navdl{margin-right:8px;padding:9px 12px;font-size:11px}
+ nav.top.open ul{display:flex;flex-direction:column;flex-wrap:nowrap;position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 100%);overflow-y:auto;padding:18px max(4vw,16px) 40px;background:#0b0b0d;border-top:1px solid rgba(243,241,234,.08);gap:0;animation:mmIn .28s cubic-bezier(.2,.8,.2,1)}
+ nav.top.open ul a{padding:14px 0;font:900 26px/1.05 Archivo,sans-serif;font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;border-bottom:1px solid rgba(243,241,234,.08)}
+ nav.top.open ul a:active,nav.top.open ul a:hover{color:var(--hot)}}
+@keyframes mmIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.logo span{display:none}#snd{margin-left:8px;padding-inline:9px}}
+.tw blockquote a{display:inline-block;padding:12px 0}
+#snd,.navdl{min-height:36px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -405,7 +419,7 @@ nav.top ul a,#lap,#snd{white-space:nowrap}@media(min-width:860px) and (max-width
 
 <nav class="top" aria-label="Main">
   <a class="logo" href="#top"><b>NB</b><span>NAVEEN</span></a>
-  <ul>
+  <ul id="navlist">
     <li><a href="#telemetry">Telemetry</a></li>
     <li><a href="#season">Season</a></li>
     <li><a href="#school">School</a></li>
@@ -417,7 +431,7 @@ nav.top ul a,#lap,#snd{white-space:nowrap}@media(min-width:860px) and (max-width
     <li><a href="#pitwall">Pit wall</a></li>
     <li><a href="#radio">Radio</a></li>
   </ul>
-  <span style="display:flex;align-items:center"><a class="navdl" href="assets/Naveen_Balaji_Resume.pdf" download="Naveen_Balaji_Resume.pdf" data-dl>RESUME ↓</a><span class="lap" id="lap">LAP 01/12</span><button id="snd" type="button" aria-pressed="false">SOUND OFF</button></span>
+  <span style="display:flex;align-items:center"><a class="navdl" href="assets/Naveen_Balaji_Resume.pdf" download="Naveen_Balaji_Resume.pdf" data-dl>RESUME ↓</a><span class="lap" id="lap">LAP 01/12</span><button id="snd" type="button" aria-pressed="false">SOUND OFF</button><button id="menuBtn" type="button" aria-label="Open sections menu" aria-expanded="false" aria-controls="navlist"><i></i><i></i><i></i></button></span>
 </nav>
 
 <header class="hero" id="top">
@@ -840,6 +854,14 @@ document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',e=>
  const close=()=>{R.className='';busy=false;R.removeEventListener('click',close)};
  setTimeout(()=>R.addEventListener('click',close),1700);setTimeout(close,3600);
 }));})();
+
+/* mobile menu */
+(()=>{const nv=document.querySelector('nav.top'),mb=document.getElementById('menuBtn');if(!nv||!mb)return;
+const set=o=>{nv.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close sections menu':'Open sections menu');document.documentElement.style.overflow=o?'hidden':''};
+mb.addEventListener('click',()=>set(!nv.classList.contains('open')));
+document.getElementById('navlist').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('open')){set(false);mb.focus()}});
+matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)set(false)});})();
 </script>
 </body>
 </html>
